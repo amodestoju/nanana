@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Invitation 💘</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffe6eb;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2em;
+    color: #e60073;
+    text-align: center;
+    margin-bottom: 60px;
+    text-shadow: 1px 1px 2px #ffb3c6;
+  }
+
+  .buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+  }
+
+  button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #yes {
+    background-color: #ff4d94;
+    color: white;
+    z-index: 2;
+  }
+
+  #yes:hover { background-color: #ff1a75; }
+
+  #no {
+    background-color: #999;
+    color: white;
+    z-index: 2;
+    /* começa como normal no flex, depois vira absolute ao fugir */
+  }
+
+  /* Corações flutuando */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d94;
+    transform: rotate(45deg);
+    animation: float 4s linear forwards;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d94;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(0); opacity: 1; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>date w me Saturday night?</h1>
+<div class="buttons-container">
+  <button id="yes">Tak</button>
+  <button id="no">Nie</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+
+// Botão "Nie" começa no layout normal (flex), só vira absolute ao fugir
+noBtn.addEventListener('mouseover', () => {
+  // Muda para absolute apenas quando começar a fugir
+  noBtn.style.position = 'absolute';
+
+  const padding = 10;
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+});
+
+// Corações subindo do bottom
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.bottom = '-30px';
+  heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// Clique no "Tak"
+yesBtn.addEventListener('click', () => {
+  alert('be beautiful (like always), and also ready to lose a few more games for me! sz ');
+});
+</script>
+
+</body>
+</html>
